@@ -1,0 +1,1 @@
+pm2 start npm --name "gerenciador-cartoes" -- start -- -p 6765
