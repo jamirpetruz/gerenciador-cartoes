@@ -37,7 +37,8 @@ export async function POST(request: Request) {
       throw new UserError("O número de parcelas deve estar entre 1 e 120.");
     }
 
-    const description = String(body.description ?? "").trim();
+    // As listas (web, desktop e Excel) mostram a descrição em uma linha só.
+    const description = String(body.description ?? "").replace(/\s+/g, " ").trim();
     const responsible = String(body.responsible ?? "").trim();
     if (!description || !responsible) {
       throw new UserError("Preencha a descrição e o responsável.");

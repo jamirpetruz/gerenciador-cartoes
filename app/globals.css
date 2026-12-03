@@ -112,11 +112,12 @@ label {
 }
 label.check { flex-direction: row; align-items: center; gap: 8px; align-self: flex-end; padding-bottom: 9px; }
 
-input, select {
+input, select, textarea {
   font: inherit; color: var(--text); background: #fff;
   border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; min-width: 0;
 }
-input:focus, select:focus { outline: 2px solid var(--selection); border-color: var(--primary); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--selection); border-color: var(--primary); }
+textarea { resize: vertical; }
 input.narrow { width: 90px; }
 input[type="checkbox"] { width: 16px; height: 16px; }
 
@@ -150,6 +151,7 @@ button.small { padding: 5px 10px; font-size: 12px; }
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
 .grid .span2 { grid-column: span 2; }
+.grid .full { grid-column: 1 / -1; }
 @media (max-width: 520px) { .grid .span2 { grid-column: auto; } }
 
 /* ---------- totais ---------- */

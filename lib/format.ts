@@ -39,6 +39,12 @@ export function money(cents: number): string {
   });
 }
 
+/** Máscara de digitação: os dígitos entram pelos centavos ("15000" -> "R$ 150,00"). */
+export function maskMoney(value: string): string {
+  const cents = Number(value.replace(/\D/g, "").slice(0, 11)); // até R$ 999.999.999,99
+  return cents ? money(cents) : "";
+}
+
 export function addMonths(year: number, month: number, amount: number): [number, number] {
   const index = year * 12 + (month - 1) + amount;
   return [Math.floor(index / 12), (index % 12) + 1];

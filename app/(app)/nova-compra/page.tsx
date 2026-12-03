@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { api, cardLabel, errorText, useCards, type Notice } from "@/app/components/client";
 import NoticeBar from "@/app/components/NoticeBar";
+import { maskMoney } from "@/lib/format";
 
 function todayIso() {
   const d = new Date();
@@ -70,24 +71,24 @@ export default function NovaCompraPage() {
                    onChange={(e) => setPurchaseDate(e.target.value)} required />
           </label>
           <label>
-            Valor total (ex.: 150,00)
-            <input inputMode="decimal" value={value} placeholder="0,00"
-                   onChange={(e) => setValue(e.target.value)} required />
+            Valor total
+            <input inputMode="numeric" value={value} placeholder="R$ 0,00"
+                   onChange={(e) => setValue(maskMoney(e.target.value))} required />
           </label>
           <label>
             Nº de parcelas (1 = à vista)
             <input type="number" min={1} max={120} value={count}
                    onChange={(e) => setCount(e.target.value)} required />
           </label>
-          <label className="span2">
-            Descrição
-            <input value={description} maxLength={300}
-                   onChange={(e) => setDescription(e.target.value)} required />
-          </label>
           <label>
             Responsável
             <input value={responsible} maxLength={150}
                    onChange={(e) => setResponsible(e.target.value)} required />
+          </label>
+          <label className="full">
+            Descrição
+            <textarea value={description} rows={3} maxLength={300}
+                      onChange={(e) => setDescription(e.target.value)} required />
           </label>
         </div>
         <button type="submit" className="primary" disabled={saving || cards.length === 0}>
