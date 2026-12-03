@@ -8,6 +8,7 @@
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --selection: #dbeafe;
+  --topbar-bg: #1e3a8a;
   --paid-fg: #15803d;
   --paid-bg: #f0fdf4;
   --pending-fg: #b45309;
@@ -31,26 +32,78 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
-/* ---------- cabeçalho e abas ---------- */
-.header {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px;
-  padding: 20px 24px 14px;
-}
-.header h1 { font-size: 24px; font-weight: 700; color: #0f172a; }
-.subtitle { color: var(--muted); font-size: 13px; }
+/* ---------- barra superior e menu lateral ---------- */
+.shell { --topbar: 56px; --sidebar: 232px; }
+.shell.collapsed { --sidebar: 64px; }
 
-.tabs {
-  display: flex; gap: 4px; padding: 0 24px; overflow-x: auto;
-  border-bottom: 1px solid var(--border);
+.topbar {
+  position: sticky; top: 0; z-index: 30; height: var(--topbar);
+  display: flex; align-items: center; gap: 12px; padding: 0 16px 0 12px;
+  background: var(--topbar-bg); color: #fff;
 }
-.tab {
-  padding: 10px 18px; font-weight: 600; font-size: 13px; color: #475569;
-  background: #e9eef5; border-radius: 8px 8px 0 0; white-space: nowrap;
+.topbar .muted { color: #dbeafe; }
+.topbar h1 {
+  font-size: 17px; font-weight: 700;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.tab:hover { background: #dce7f8; }
-.tab.active { background: var(--surface); color: var(--primary); }
+.menu-toggle { display: flex; padding: 10px; background: transparent; color: inherit; }
+.menu-toggle:hover { background: rgba(255, 255, 255, 0.15); }
 
-.main { padding: 18px 24px 32px; max-width: 1400px; }
+.shell-body { display: flex; align-items: flex-start; }
+.sidebar {
+  position: sticky; top: var(--topbar); flex: none;
+  width: var(--sidebar); height: calc(100vh - var(--topbar)); padding: 12px;
+  overflow: hidden auto; background: var(--surface); border-right: 1px solid var(--border);
+  transition: width 0.18s ease;
+}
+.sidebar ul { list-style: none; }
+.sidebar ul.section-closed { display: none; }
+.menu-section + .menu-section { margin-top: 10px; }
+.section-title {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; background: transparent; color: var(--muted); font-size: 12px; white-space: nowrap;
+}
+.section-title.active { color: var(--primary); }
+.chevron { display: flex; transition: transform 0.18s ease; }
+.chevron svg { width: 16px; height: 16px; }
+.section-title[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
+.menu-item {
+  display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 6px;
+  color: #334155; font-weight: 500; white-space: nowrap;
+}
+.menu-item svg { flex: none; }
+.menu-item:hover { background: #f1f5f9; }
+.menu-item.active { background: var(--selection); color: var(--primary-hover); font-weight: 600; }
+.sidebar :focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.topbar :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.main { flex: 1; min-width: 0; padding: 20px 24px 32px; max-width: 1400px; }
+.backdrop { display: none; }
+
+/* Recolhido (computador): só os ícones, com um traço entre as seções. */
+@media (min-width: 761px) {
+  .collapsed .section-title { display: none; }
+  .collapsed .sidebar ul.section-closed { display: block; }
+  .collapsed .menu-section + .menu-section { border-top: 1px solid var(--border); padding-top: 10px; }
+  .collapsed .menu-label { opacity: 0; }
+}
+
+/* Celular: o menu vira uma gaveta sobre a página. */
+@media (max-width: 760px) {
+  .sidebar {
+    position: fixed; left: 0; z-index: 20; width: 260px;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.18s ease, visibility 0.18s;
+  }
+  .drawer-open .sidebar { transform: none; visibility: visible; }
+  .drawer-open .backdrop {
+    display: block; position: fixed; inset: var(--topbar) 0 0; z-index: 10;
+    background: rgba(15, 23, 42, 0.4);
+  }
+  .main { padding: 16px; }
+  .user-menu .muted { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar, .chevron { transition: none; } }
 
 /* ---------- formulários ---------- */
 label {
@@ -165,10 +218,8 @@ a.button.primary:hover { background: var(--primary-hover); }
 .filters .grow { flex: 1; min-width: 220px; }
 
 .user-menu {
-  margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  font-size: 13px; align-self: center;
+  margin-left: auto; flex: none; display: flex; align-items: center; gap: 12px; font-size: 13px;
 }
-@media (max-width: 520px) { .user-menu { margin-left: 0; width: 100%; } }
 
 /* ---------- login e formulários estreitos ---------- */
 .login-page {
